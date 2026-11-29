@@ -59,4 +59,4 @@ should be ported to the other copies — say so explicitly so it can be.
   `terminal` and `failure` marks, and marks on CLI flows (`doc`/`ide`/`terminal`/`notepad`).
 - `actions.ts`, `overlays/cursor.ts`, `overlays/taskbar.ts`, `overlays/notepad.ts`: action
   logging (type/submit, scroll, taskbar click, Notepad text) and standard-take checkpoints.
-- Port with the manifest diff; `actions/glide-click.ts` logs clicks the same way.
+- Port with the manifest diff; `core/glide-click.ts` logs clicks the same way.

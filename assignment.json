@@ -780,7 +780,22 @@
      "narration": "narration/scripts/OAP-react-35-ComponentsStateActions.json",
      "filmed": "2026-11-27"
     }
-   ]
+   ],
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "\"Add to cart\" must add to the cart, with no message to the agent.",
+      "caption": "No ProductCard renders, cart stays empty"
+     }
+    ],
+    "note": [
+     "doc says the agent renders product cards with an add to cart button that fills the cart",
+     "asked for 2 product cards, assistant message just stays empty",
+     "no productcard renders and the cart never fills,render_ui gets called and nothing shows,both runs same",
+     "shopui is split over a few blocks on the page,merged it into one catalog"
+    ]
+   }
   },
   {
    "id": "components-theming",
@@ -806,7 +821,22 @@
      "filmed": "2026-11-24"
     }
    ],
-   "notes": []
+   "notes": [],
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "Set the variables with the",
+      "caption": "theme option; no themed component ever renders"
+     }
+    ],
+    "note": [
+     "theming page says set the theme and the generated components use ur colors",
+     "asked for a card with a title and a button,nothing renders",
+     "reply stays empty or says part of this ui couldnt be shown,3 runs same",
+     "so the theme can never be seen"
+    ]
+   }
   },
   {
    "id": "components-transports",
@@ -912,7 +942,22 @@
      "narration": "narration/scripts/OAP-react-28-A2UI.json",
      "filmed": "2026-11-27"
     }
-   ]
+   ],
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "It renders them as surfaces in the chat",
+      "caption": "the surface never renders: A2UI render error (reading map)"
+     }
+    ],
+    "note": [
+     "a2ui page says the agent emits a2ui operations and the middleware renders them as surfaces in the chat",
+     "got a red box instead,a2ui render error cannot read properties of undefined reading map",
+     "agent is the openai agents one from the dynamic schema code tab,a2ui_dynamic.py with ag_ui_a2ui_toolkit,used as is",
+     "the agent run finishes but the surface never renders,same in both runs"
+    ]
+   }
   },
   {
    "id": "a2ui-dynamic",
@@ -942,7 +987,22 @@
      "narration": "narration/scripts/OAP-react-29-A2UIDynamicSchema.json",
      "filmed": "2026-11-27"
     }
-   ]
+   ],
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "renders cards progressively as data items arrive",
+      "caption": "Code-tab agent used as is; A2UI render error (reading map)"
+     }
+    ],
+    "note": [
+     "dynamic schema page says the middleware renders cards progressively as data items arrive",
+     "no dashboard,chat shows a2ui render error cannot read properties of undefined reading map",
+     "used the openai agents agent from the code tab as is,a2ui_dynamic.py with ag_ui_a2ui_toolkit",
+     "generate_a2ui runs and returns the surface but it never renders,same in both runs"
+    ]
+   }
   },
   {
    "id": "a2ui-fixed",

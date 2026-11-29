@@ -3,7 +3,7 @@ import { type Locator, type Page } from 'playwright';
 import { type PageActionHandler, type PageRecordConfig, type ActionContext } from '../core/types';
 import { sendPrompt, waitForAgentResponseCompletion } from '../core/actions';
 import { getGlobalCursorPos, humanGlide, idleNudge, sleep } from '../core/overlays/cursor';
-import { glideClick, glideTo } from './glide-click';
+import { glideClick, glideTo } from '../core/glide-click';
 import { runStandardAction } from '../core/actions';
 import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
 import { clickTaskbarApp, ensureOverlays, waitForHydration } from '../core/overlays/taskbar';
@@ -12,6 +12,7 @@ import { voiceGate } from '../core/voice';
 import { isFast } from '../core/fast';
 import { SELECTORS } from '../config/selectors.config';
 import { registerDocEvidence } from '../core/doc-evidence';
+import { loadFindings } from '../core/findings';
 import { runEnded, waitForUiOrRunEnd } from '../core/run-watch';
 
 import { humanizeNote } from '../core/overlays/note-style';
@@ -32,57 +33,15 @@ export interface DocEvidence {
   /** Text inside the element to point at (matched against pre/code/p/li/h2/h3). */
   text: string;
   /** Recorder-log note for this spot (not shown in the video). */
-  caption: string;
+  caption?: string;
   /** Tab to click first when the snippet sits behind a language tab. */
   clickTab?: string;
 }
 
-export const FINDING_NOTES: Record<string, string> = {
-  // #3
-  'components-state-actions': [
-    'doc says the agent renders product cards with an add to cart button that fills the cart',
-    'asked for 2 product cards, assistant message just stays empty',
-    'no productcard renders and the cart never fills,render_ui gets called and nothing shows,both runs same',
-    'shopui is split over a few blocks on the page,merged it into one catalog',
-  ].join('\n'),
-  // #4
-  a2ui: [
-    'a2ui page says the agent emits a2ui operations and the middleware renders them as surfaces in the chat',
-    'got a red box instead,a2ui render error cannot read properties of undefined reading map',
-    'agent is the openai agents one from the dynamic schema code tab,a2ui_dynamic.py with ag_ui_a2ui_toolkit,used as is',
-    'the agent run finishes but the surface never renders,same in both runs',
-  ].join('\n'),
-  // #5
-  'a2ui-dynamic': [
-    'dynamic schema page says the middleware renders cards progressively as data items arrive',
-    'no dashboard,chat shows a2ui render error cannot read properties of undefined reading map',
-    'used the openai agents agent from the code tab as is,a2ui_dynamic.py with ag_ui_a2ui_toolkit',
-    'generate_a2ui runs and returns the surface but it never renders,same in both runs',
-  ].join('\n'),
-  // #22
-  'components-theming': [
-    'theming page says set the theme and the generated components use ur colors',
-    'asked for a card with a title and a button,nothing renders',
-    'reply stays empty or says part of this ui couldnt be shown,3 runs same',
-    'so the theme can never be seen',
-  ].join('\n'),
-};
+// The finding per page (Notepad note, doc evidence, level) lives on the page's record in
+// assignment.json (`finding`), read by core/findings.ts. Edit it there, not here.
+export const { FINDING_NOTES, FINDING_EVIDENCE, KNOWN_ISSUE } = loadFindings();
 
-/** Where each finding shows on the RENDERED doc page (checked on the rendered HTML, 2026-11-20). */
-export const FINDING_EVIDENCE: Record<string, DocEvidence[]> = {
-  'components-state-actions': [
-    { text: '"Add to cart" must add to the cart, with no message to the agent.', caption: 'No ProductCard renders, cart stays empty' },
-  ],
-  a2ui: [
-    { text: 'It renders them as surfaces in the chat', caption: 'the surface never renders: A2UI render error (reading map)' },
-  ],
-  'a2ui-dynamic': [
-    { text: 'renders cards progressively as data items arrive', caption: 'Code-tab agent used as is; A2UI render error (reading map)' },
-  ],
-  'components-theming': [
-    { text: 'Set the variables with the', caption: 'theme option; no themed component ever renders' },
-  ],
-};
 
 /**
  * A match that is in the DOM but hidden usually sits in an inactive tab panel (React/Angular,
@@ -373,8 +332,6 @@ async function dragSelect(page: Page, target: Locator, text: string): Promise<vo
 }
 
 
-/** Level 2 pages (QA-RULES §8a): none here, no team anchor exists for this framework yet. */
-export const KNOWN_ISSUE = new Set<string>([]);
 
 /** Doc step: highlight each page's faulty doc text before the IDE (AUTORECORDER §2). */
 registerDocEvidence(FINDING_EVIDENCE, { skip: KNOWN_ISSUE });
