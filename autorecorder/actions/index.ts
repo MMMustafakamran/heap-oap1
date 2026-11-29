@@ -39,6 +39,9 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   // ✅ pages with a page-specific take
   'prebuilt-components-copilot-threads-drawer': runThreadsDrawerAction,
   'headless-ui': runKeyboardSendAction,
+  // Slots: the recorder's send-button click never submitted on the slot-marked composer (CI probes
+  // 2026-11-29, 3 runs incl. committed lockfiles, "composer still holds the text"); type + Enter.
+  slots: runKeyboardSendAction,
   'json-render': runKeyboardSendAction,
   'components-catalogs': runKeyboardSendAction,
   'components-surfaces': runKeyboardSendAction,

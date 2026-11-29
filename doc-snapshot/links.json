@@ -1,6 +1,6 @@
 {
  "root": "openai-agents-python",
- "savedAt": "2026-11-18",
+ "savedAt": "2026-11-29",
  "pages": {
   "/openai-agents-python/prebuilt-components/popup": [
    "/openai-agents-python/custom-look-and-feel/slots",
@@ -316,6 +316,7 @@
   "/openai-agents-python/inspector": [
    "/openai-agents-python/AG-UI-Streams",
    "/openai-agents-python/agent-config",
+   "/openai-agents-python/agentic-protocols/ag-ui",
    "/openai-agents-python/backend/copilot-runtime",
    "/openai-agents-python/backend/runtime-endpoints",
    "/openai-agents-python/frontend-tools",
