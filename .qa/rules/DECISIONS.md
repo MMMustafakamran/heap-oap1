@@ -83,4 +83,4 @@ Append-only log of when the owner decided what. The rule files state current beh
 | Rule | Was | Now | Reason |
 |---|---|---|---|
 | QA-RULES §2 | Plain `HARNESS` is "the legacy tag". | Plain `HARNESS` = `CHANGED:` (wiring, never highlighted). | 313 files use `HARNESS`, 24 use the new tags; behaviour is unchanged. Confirmed by the owner 2026-11-29. |
-| DRIFT §3 | Two table cells said a new finding waits for the owner's OK. | Written directly. | QA-RULES §6 and DRIFT §2 already say no approval is needed. |
+| DRIFT §3 | Two table cells said a new finding waits for the owner's OK. | Written directly. | QA-RULES §6 and DRIFT §2 already say no approval is needed. Confirmed by the owner 2026-11-29. |
