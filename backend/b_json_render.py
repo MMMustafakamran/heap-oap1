@@ -8,5 +8,5 @@ SYSTEM_PROMPT = 'You are a sales-dashboard UI generator for a BYOC json-render d
 json_render_agent = Agent(
     name="json_render_agent",
     instructions=SYSTEM_PROMPT,
-    model="gpt-4.1-mini",  # HARNESS: same model as demo_agents._common.MODEL
+    model="gpt-6-luna",  # HARNESS: same model as demo_agents._common.MODEL
 )

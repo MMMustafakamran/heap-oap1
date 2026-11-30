@@ -35,7 +35,7 @@ Stack: `@copilotkit/react-core` 1.90.2, `@copilotkit/runtime` 1.90.2 (CI 2026-11
 - **#10** State Streaming: `shared_state_streaming_agent` is mounted but never defined.
 - **#11** Tool Call Rendering: `SYSTEM_PROMPT`, `search_flights`, `get_stock_price`, `roll_d20` are never defined (NameError as published).
 - **#12** Programmatic Control: `agent_server.py` uses `AGENTS` and `lifespan` without defining them.
-- **#13** Reasoning / Reasoning Messages: no agent or model is given; the example model `gpt-6-luna` does not exist.
+- **#13** Reasoning / Reasoning Messages: no agent or model is given (the page only names `gpt-6-luna` as an example).
 - **#25** Slots: the snippets use placeholder components the page never defines (filled in from the showcase).
 - **#26** Markdown: the `.my-link` / `.my-heading` styles are never defined (harness style block added).
 - **#27** Threads Drawer: the Intelligence runtime setup is never shown (harness points `runtimeUrl` at it).

@@ -8,6 +8,6 @@ SYSTEM_PROMPT = 'You are a UI-generating assistant for an Open Generative UI dem
 open_gen_ui_agent = Agent(
     name="open_gen_ui_agent",
     instructions=SYSTEM_PROMPT,
-    model="gpt-4.1-mini",  # HARNESS: same model as demo_agents._common.MODEL
+    model="gpt-6-luna",  # HARNESS: same model as demo_agents._common.MODEL
     model_settings=ModelSettings(parallel_tool_calls=False),
 )

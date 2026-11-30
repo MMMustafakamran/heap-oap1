@@ -440,7 +440,7 @@
    },
    "findings": [],
    "notes": [
-    "Note: the page gives no agent or reasoning model; recorded with gpt-5-mini reasoning summaries."
+    "Note: the page gives no agent or reasoning model; recorded with gpt-6-luna reasoning summaries."
    ],
    "links": [
     {
@@ -468,7 +468,7 @@
    },
    "findings": [],
    "notes": [
-    "Note: no agent on the page; its example model gpt-6-luna does not exist."
+    "Note: no agent on the page; only gpt-6-luna is named as an example."
    ],
    "links": [
     {

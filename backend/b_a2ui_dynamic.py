@@ -8,5 +8,5 @@ SYSTEM_PROMPT = 'You are a demo assistant for Declarative Generative UI (A2UI â€
 a2ui_dynamic_agent = Agent(
     name="a2ui_dynamic_agent",
     instructions=SYSTEM_PROMPT,
-    model="gpt-4.1-mini",  # HARNESS: same model as demo_agents._common.MODEL
+    model="gpt-6-luna",  # HARNESS: same model as demo_agents._common.MODEL
 )

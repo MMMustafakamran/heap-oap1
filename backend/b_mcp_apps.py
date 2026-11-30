@@ -8,5 +8,5 @@ SYSTEM_PROMPT = 'You draw simple diagrams in Excalidraw via the MCP tool.\n\nSPE
 mcp_apps_agent = Agent(
     name="mcp_apps_agent",
     instructions=SYSTEM_PROMPT,
-    model="gpt-4.1-mini",  # HARNESS: same model as demo_agents._common.MODEL
+    model="gpt-6-luna",  # HARNESS: same model as demo_agents._common.MODEL
 )

@@ -7,6 +7,6 @@ from openai.types.shared import Reasoning
 reasoning_agent = Agent(
     name="reasoning_assistant",
     instructions="You are a helpful assistant. Think step by step.",
-    model="gpt-5-mini",  # HARNESS: the page names gpt-6-luna as an example, no model for this agent
+    model="gpt-6-luna",  # HARNESS: no model for this agent; gpt-6-luna is the model the page names
     model_settings=ModelSettings(reasoning=Reasoning(effort="low", summary="auto")),  # HARNESS
 )

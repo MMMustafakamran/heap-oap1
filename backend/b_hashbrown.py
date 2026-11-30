@@ -8,5 +8,5 @@ SYSTEM_PROMPT = 'You are a sales analytics assistant that replies by emitting a 
 hashbrown_agent = Agent(
     name="hashbrown_agent",
     instructions=SYSTEM_PROMPT,
-    model="gpt-4.1-mini",  # HARNESS: same model as demo_agents._common.MODEL
+    model="gpt-6-luna",  # HARNESS: same model as demo_agents._common.MODEL
 )
