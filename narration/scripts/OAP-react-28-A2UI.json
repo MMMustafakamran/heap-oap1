@@ -4,27 +4,39 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the A2UI page for OpenAI Agents, and I'm reporting a problem on this page."
+   "text": "Alright, this one's the A2UI page for OpenAI Agents, React, and I've got an issue to show here."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the page says the middleware renders these as surfaces in the chat, but the surface never renders."
+   "text": "It says the middleware takes the agent's operations and, umm, renders them as surfaces in the chat."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc, and the agent is the OpenAI Agents one from the dynamic schema code tab."
+   "text": "This is my app, and the agent is the OpenAI Agents one from the dynamic schema code tab, used as is."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. It should render the dashboard surface, but uh, the chat shows an A2UI render error instead."
+   "text": "Ok, let's try it out."
   },
   {
-   "at": "notepad",
-   "text": "So basically, the agent from the code tab runs fine, but the surface fails with this cannot read map error, both runs the same."
+   "at": "action",
+   "text": "I'm asking for my sales dashboard."
   },
   {
    "at": "+",
-   "text": "So this needs a fix, kindly check it."
+   "text": "Give it a sec."
+  },
+  {
+   "at": "error",
+   "text": "And instead of a dashboard, uh, I just get a render error box in the chat."
+  },
+  {
+   "at": "notepad",
+   "text": "So yeah, the agent run finishes fine, but the surface itself never renders, every time I tried."
+  },
+  {
+   "at": "+",
+   "text": "Anyway, that's what I found here, please take a look."
   }
  ],
  "page": "a2ui"

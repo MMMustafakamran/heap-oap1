@@ -354,8 +354,9 @@ jobs:
       - name: Start servers (start-all.sh)
         run: |
           set -euo pipefail
-          mkdir -p logs
-          nohup bash start-all.sh > logs/start-all.log 2>&1 &
+          # logs/ holds only the servers' own logs (the failure terminal lists it); runner output goes to ci-logs/.
+          mkdir -p logs ci-logs
+          nohup bash start-all.sh > ci-logs/start-all.log 2>&1 &
           for hp in 8091/agent/health 8092/docs 8093/docs 8094/docs 3090/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
@@ -368,8 +369,8 @@ jobs:
             if [ -z "$ok" ]; then
               # The frontend is needed by every page; a backend only by its own pages (their clips
               # then show the real error, e.g. a doc import that no longer installs).
-              case "$port" in 3???) echo "::error::frontend :$port did not come up"; tail -n 40 logs/*.log; exit 1 ;; esac
-              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log
+              case "$port" in 3???) echo "::error::frontend :$port did not come up"; tail -n 40 logs/*.log ci-logs/start-all.log; exit 1 ;; esac
+              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log ci-logs/start-all.log
               continue
             fi
             echo "up: :$port$path"
@@ -395,7 +396,7 @@ jobs:
           node autorecorder/scripts/write-versions.mjs || echo "::warning::write-versions failed"
           cd autorecorder
           xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" \
-            npm run record -- "--pages=$PAGES" 2>&1 | tee ../logs/record.log
+            npm run record -- "--pages=$PAGES" 2>&1 | tee ../ci-logs/record.log
           echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           # A failed take is usually the doc defect itself: never fail the job here.
           exit 0
@@ -410,14 +411,14 @@ jobs:
         with:
           path: ~/ffmpeg-static
           key: ffmpeg-static-linux64-v1
-      - name: Clip checks for this shard (the report job reuses them)
+      - name: Clip checks for this shard (the report job reuses them), then H.264 for non-narrated clips
         if: always()
         run: |
           set +e
           bash .qa/tools/get-ffmpeg.sh
           export PATH="$HOME/ffmpeg-static:$PATH"
           python -m pip install -q numpy
-          python .qa/tools/ci_post.py --checks-only --videos autorecorder/videos --out out/run             || echo "::warning::shard checks failed; the report job checks these clips itself"
+          python .qa/tools/ci_post.py --checks-only --shrink --videos autorecorder/videos --out out/run             || echo "::warning::shard checks failed; the report job checks these clips itself"
           exit 0
 
       - name: Upload shard (temporary)
@@ -428,6 +429,7 @@ jobs:
           path: |
             autorecorder/videos/
             logs/
+            ci-logs/
           if-no-files-found: ignore
           retention-days: 1
 
@@ -522,8 +524,9 @@ jobs:
       - name: Start servers (start-all.sh)
         run: |
           set -euo pipefail
-          mkdir -p logs
-          nohup bash start-all.sh > logs/start-all.log 2>&1 &
+          # logs/ holds only the servers' own logs (the failure terminal lists it); runner output goes to ci-logs/.
+          mkdir -p logs ci-logs
+          nohup bash start-all.sh > ci-logs/start-all.log 2>&1 &
           for hp in 8091/agent/health 8092/docs 8093/docs 8094/docs 3090/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
@@ -536,8 +539,8 @@ jobs:
             if [ -z "$ok" ]; then
               # The frontend is needed by every page; a backend only by its own pages (their clips
               # then show the real error, e.g. a doc import that no longer installs).
-              case "$port" in 3???) echo "::error::frontend :$port did not come up"; tail -n 40 logs/*.log; exit 1 ;; esac
-              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log
+              case "$port" in 3???) echo "::error::frontend :$port did not come up"; tail -n 40 logs/*.log ci-logs/start-all.log; exit 1 ;; esac
+              echo "::warning::server on :$port did not come up; pages that use it will show the error"; tail -n 40 logs/*.log ci-logs/start-all.log
               continue
             fi
             echo "up: :$port$path"
@@ -549,7 +552,7 @@ jobs:
         run: |
           set +e
           cd autorecorder
-          npx tsx ../.qa/tools/probe.mts ${PAGES//,/ } --health --warm --repeat 1 --retry-fail 1 --parallel 3 2>&1 | tee ../logs/probe.log
+          npx tsx ../.qa/tools/probe.mts ${PAGES//,/ } --health --warm --repeat 1 --retry-fail 1 --parallel 3 2>&1 | tee ../ci-logs/probe.log
           exit 0
 
       - name: Upload probe-${{ matrix.shard }}
@@ -560,6 +563,7 @@ jobs:
           path: |
             autorecorder/videos/probe/
             logs/
+            ci-logs/
           if-no-files-found: ignore
           retention-days: 1
 
@@ -662,8 +666,9 @@ jobs:
                           shutil.copytree(f, dst / f.name, dirs_exist_ok=True)
                       else:
                           shutil.copy2(f, dst / f.name)
-              if (sh / "logs").is_dir():
-                  shutil.copytree(sh / "logs", Path("out/run/logs") / sh.name, dirs_exist_ok=True)
+              for d in ("logs", "ci-logs"):
+                  if (sh / d).is_dir():
+                      shutil.copytree(sh / d, Path("out/run") / d / sh.name, dirs_exist_ok=True)
           if merged["shards"]:
               (dst / "RECORD_RESULTS.json").write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
           print(f"merged {len(merged['shards'])} shard(s): {merged['passed']} passed, {merged['failed']} failed")

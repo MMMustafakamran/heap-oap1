@@ -4,27 +4,39 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the dynamic schema A2UI page for OpenAI Agents, and I'm reporting a problem on this page."
+   "text": "So this is the dynamic schema page under A2UI, OpenAI Agents with React, and it's not working right."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the page says the cards render as the data comes in, but nothing renders."
+   "text": "The page says the cards, umm, show up bit by bit as the data comes in."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc, including the OpenAI Agents agent from the code tab."
+   "text": "Here's the project, I took the agent straight from the code tab, no changes."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for my team performance, it should render cards, but there's an A2UI render error and no dashboard."
+   "text": "Ok, let's run it."
   },
   {
-   "at": "notepad",
-   "text": "So basically, I used the code tab agent as is, generate A2UI runs, but the surface fails with a render error every time."
+   "at": "action",
+   "text": "I'll ask it for my team's performance."
   },
   {
    "at": "+",
-   "text": "Alright, that's the issue, kindly sort it out."
+   "text": "Alright, it's thinking."
+  },
+  {
+   "at": "error",
+   "text": "Hmm, no cards at all, just a render error where the dashboard should be."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the generate tool runs and sends the surface back, but the frontend can't render it."
+  },
+  {
+   "at": "+",
+   "text": "So, umm, worth a look when you get a chance."
   }
  ],
  "page": "a2ui-dynamic"

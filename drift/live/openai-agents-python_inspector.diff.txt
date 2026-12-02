@@ -1,0 +1,2 @@
+- | Which events crossed the AG-UI connection?                  | **AG-UI Events**                                                    | [AG-UI protocol](/agentic-protocols/ag-ui)                  |
++ | Which events crossed the AG-UI connection?                  | **AG-UI Events**                                                    | [AG-UI protocol](/openai-agents-python/agentic-protocols/ag-ui)                  |

@@ -1,0 +1,260 @@
+{
+ "root": "openai-agents-python",
+ "pages": [
+  {
+   "url": "/openai-agents-python/quickstart",
+   "name": "Quickstart",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/openai-agents-python/build-with-agents",
+   "name": "Build with agents",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/openai-agents-python/intelligence/overview",
+   "name": "Intelligence",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/openai-agents-python/frontend-tools",
+   "name": "Frontend-tools",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/openai-agents-python/webmcp",
+   "name": "WebMCP",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/openai-agents-python/multi-agent/subagents",
+   "name": "Sub-agents",
+   "group": "Agent capabilities"
+  },
+  {
+   "url": "/openai-agents-python/telemetry",
+   "name": "Open-source telemetry",
+   "group": "Other > Troubleshooting"
+  },
+  {
+   "url": "/openai-agents-python/community-frameworks",
+   "name": "Community frameworks",
+   "group": "Other > Troubleshooting"
+  },
+  {
+   "url": "/openai-agents-python/prebuilt-components/chat",
+   "name": "CopilotChat",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/openai-agents-python/prebuilt-components/sidebar",
+   "name": "CopilotSidebar",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/openai-agents-python/prebuilt-components/popup",
+   "name": "CopilotPopup",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/openai-agents-python/prebuilt-components/chat-controls",
+   "name": "Open, close, and feedback",
+   "group": "Basics > Prebuilt Components"
+  },
+  {
+   "url": "/openai-agents-python/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/voice",
+   "name": "Voice",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/reasoning",
+   "name": "Reasoning",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/prebuilt-components/copilot-threads-drawer",
+   "name": "Threads Drawer",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/openai-agents-python/headless-threads",
+   "name": "Headless Threads",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/openai-agents-python/custom-look-and-feel/css",
+   "name": "CSS Customization",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/custom-look-and-feel/slots",
+   "name": "Slots (Subcomponents)",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/custom-look-and-feel/markdown",
+   "name": "Markdown Rendering",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/custom-look-and-feel/headless-ui",
+   "name": "Headless UI",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/custom-look-and-feel/reasoning-messages",
+   "name": "Reasoning Messages",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components",
+   "name": "Components and surfaces",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/surfaces",
+   "name": "Surfaces",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/catalogs",
+   "name": "Catalogs",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/standard-catalog",
+   "name": "Standard catalog",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/state-and-actions",
+   "name": "State and actions",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/theming",
+   "name": "Theming",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/transports",
+   "name": "Transports",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/markdown-mode",
+   "name": "Markdown mode",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/components/from-a2ui",
+   "name": "Adopt from A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/a2ui",
+   "name": "A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/json-render",
+   "name": "JSON Render",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/hashbrown",
+   "name": "Hashbrown",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/a2ui/dynamic-schema",
+   "name": "Dynamic Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/a2ui/fixed-schema",
+   "name": "Fixed Schema A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/openai-agents-python/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/openai-agents-python/shared-state",
+   "name": "Shared State",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/openai-agents-python/shared-state/rendering-in-app",
+   "name": "Render agent state in your app",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/openai-agents-python/shared-state/streaming",
+   "name": "State Streaming",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/openai-agents-python/shared-state/agent-readonly",
+   "name": "Agent Read-Only Context",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/openai-agents-python/human-in-the-loop",
+   "name": "HITL Overview",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/openai-agents-python/human-in-the-loop/useInterrupt",
+   "name": "Pausing the Agent for Input",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/openai-agents-python/human-in-the-loop/headless",
+   "name": "Headless Interrupts",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/openai-agents-python/human-in-the-loop/governed-actions",
+   "name": "Governed Action Approval UI",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/openai-agents-python/inspector",
+   "name": "Inspector",
+   "group": "Backend > Debugging"
+  },
+  {
+   "url": "/openai-agents-python/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": "Backend > Debugging"
+  }
+ ]
+}

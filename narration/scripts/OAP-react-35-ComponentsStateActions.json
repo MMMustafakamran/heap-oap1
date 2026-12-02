@@ -4,31 +4,43 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the state and actions page for OpenAI Agents, and I'm reporting a problem on this page."
+   "text": "Ok so this is the State and Actions page, under components, for OpenAI Agents on React, and something's off with it."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the page says add to cart works from the card, but the product cards never render at all."
+   "text": "So the page says the add to cart button fills the cart, umm, straight from the card."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's my project, the catalog and the agent are copied over from the page."
   },
   {
-   "at": "+",
-   "text": "This in cart line wasn't on the page, I added it."
+   "at": "added",
+   "text": "This in cart line is mine, I just added it so you can see the cart count."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for two product cards, they should show up with an add to cart button, but the reply just stays empty."
+   "text": "Alright, let's start it up."
   },
   {
-   "at": "notepad",
-   "text": "So basically, render UI gets called but no product card renders, and the cart never fills, both runs the same."
+   "at": "action",
+   "text": "I'm asking for a couple of product cards."
   },
   {
    "at": "+",
-   "text": "That's the problem here, please have a look."
+   "text": "Let's see what comes back."
+  },
+  {
+   "at": "error",
+   "text": "And, uh, no cards show up, the reply's just empty and the cart never changes."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the tool gets called but nothing renders, so there's nothing to add to the cart."
+  },
+  {
+   "at": "+",
+   "text": "That's the one, could you have a look?"
   }
  ],
  "page": "components-state-actions"
