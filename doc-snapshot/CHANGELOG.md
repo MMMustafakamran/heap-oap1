@@ -113,5 +113,10 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-11-29 (generative-ui/mcp-apps, inspector)
 
+## 2026-12-04 (generative-ui/a2ui, generative-ui/a2ui/dynamic-schema)
+
+- generative-ui/a2ui: LOW prose (+1 / -1)
+- generative-ui/a2ui/dynamic-schema: LOW prose (+1 / -1)
+
 - inspector: LOW prose (+1 / -1)
 - generative-ui/mcp-apps: HIGH code, structure (+43 / -0)
