@@ -770,7 +770,7 @@
     3
    ],
    "notes": [
-    "Issue: asked for product cards, render_ui is called but no ProductCard renders, the reply stays empty and the cart never fills (2/2 CI takes)."
+    "Issue: render_ui is called but no ProductCard renders; reply empty, cart never fills."
    ],
    "links": [
     {
@@ -917,7 +917,7 @@
     4
    ],
    "notes": [
-    "Issue: with the OpenAI Agents agent from the Dynamic Schema Code tab (a2ui_dynamic.py, ag_ui_a2ui_toolkit), the surface fails with A2UI render error: Cannot read properties of undefined (reading 'map')."
+    "Issue: with the Dynamic Schema Code tab's agent, A2UI render error (reading 'map'); nothing renders."
    ],
    "links": [
     {
@@ -962,7 +962,7 @@
     5
    ],
    "notes": [
-    "Issue: following the Code tab's OpenAI Agents agent (a2ui_dynamic.py, ag_ui_a2ui_toolkit), the surface fails with A2UI render error: Cannot read properties of undefined (reading 'map')."
+    "Issue: the Code tab's OpenAI Agents agent gives an A2UI render error (reading 'map')."
    ],
    "links": [
     {
@@ -1313,7 +1313,7 @@
     }
    ],
    "notes": [
-    "Note: the only agent shown is LangGraph Python (interrupt path); recorded with the useHumanInTheLoop path on the quickstart agent."
+    "Note: only a LangGraph Python interrupt agent is shown; recorded with useHumanInTheLoop."
    ]
   },
   {
